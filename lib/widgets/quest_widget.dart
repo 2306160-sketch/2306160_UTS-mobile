@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 
 class QuestWidget extends StatelessWidget {
-    final String quest;
-    final String cost;
-    final Color textColor;
-    final IconData icon;
+    final String title;
+    final String rank;
+    final bool isTaken;
+    final VoidCallback onTap;
 
-    const QuestWidget({super.key, required this.quest, required this.cost, required this.textColor, required this.icon});
+    const QuestWidget({
+      super.key, 
+      required this.title, 
+      required this.rank, 
+      required this.isTaken, 
+      required this.onTap
+    });
 
   @override
-
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-
-      },
+      onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Ink(
         padding: const EdgeInsets.all(12),
@@ -39,15 +42,19 @@ class QuestWidget extends StatelessWidget {
                   color: Colors.purpleAccent.withAlpha(12),
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child: Icon(icon, color: Colors.purpleAccent),
+                child: Icon(
+                  isTaken ? Icons.check_circle : Icons.radio_button_unchecked, 
+                  color: isTaken ? Colors.green : Colors.purpleAccent
+                ),
               ),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: .start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(quest, style: TextStyle(color: textColor),),
+                    Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
                     SizedBox(height: 2,),
-                    Text(cost)
+                    Text("Rank: $rank")
                   ],
                 )
               )
@@ -55,6 +62,5 @@ class QuestWidget extends StatelessWidget {
           ),
         ),
     );
-
   }
 }
